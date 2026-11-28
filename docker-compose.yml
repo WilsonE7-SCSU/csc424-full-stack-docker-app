@@ -1,36 +1,21 @@
 services:
-
-  frontend:
-
+  nginx:
     build:
-
-      context: ./frontend
-
+      context: ./nginx
       dockerfile: Dockerfile
-
-    container_name: frontend-container
-
+    container_name: nginx-container
     ports:
-
-      - "8080:80"
-
+      - "80:80"
     depends_on:
-
+      - frontend
       - backend
-
-
-
-  backend:
-
+  frontend:
     build:
-
-      context: ./backend
-
+      context: ./frontend
       dockerfile: Dockerfile
-
+    container_name: frontend-container
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
     container_name: backend-container
-
-    ports:
-
-      - "3000:3000"
-
