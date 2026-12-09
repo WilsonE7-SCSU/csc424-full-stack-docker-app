@@ -6,7 +6,8 @@ services:
       - "80:80"
     depends_on:
       - frontend
-      - backend
+      - backend-1
+      - backend-2
   frontend:
     image: YOUR_DOCKERHUB_USERNAME/frontend:YOUR_SHA
     container_name: frontend-container
